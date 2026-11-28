@@ -47,9 +47,9 @@ OZK Stats работает самостоятельно и показывает 
 
 ## Как установить
 
-1. Полностью закройте OBS. Скачайте архив **OZKStats-1.1.8-OBS33-Windows-x64** на странице [последней успешной сборки](https://github.com/DIMI0007/ozk-stats/actions/workflows/build-windows.yml) и распакуйте ZIP.
-2. Откройте `C:\ProgramData\obs-studio\plugins\`. Удалите старую папку `stream-stats`, если она есть. Скопируйте сюда папку `stream-stats` из ZIP целиком.
-3. Запустите OBS и откройте **Док-панели → OZK Stats**.
+1. Скачайте **OZKStats-1.1.8-OBS33-Windows-x64** из [последней успешной сборки](https://github.com/DIMI0007/ozk-stats/actions/workflows/build-windows.yml), распакуйте архив и полностью закройте OBS.
+2. Скопируйте папку `stream-stats` в `C:\ProgramData\obs-studio\plugins\` для обычной или Steam OBS. Для Portable OBS используйте `plugins\` внутри папки самой OBS. При обновлении сначала сохраните копию прежней папки.
+3. Проверьте путь `plugins\stream-stats\stream-stats.dll`, запустите OBS и откройте **Док-панели → OZK Stats**.
 
 Файл `stream-stats.dll` должен лежать прямо в папке `stream-stats`. [Подробная инструкция](INSTALL_RU.md).
 
