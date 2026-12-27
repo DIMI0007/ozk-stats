@@ -4,6 +4,18 @@
 
 int main() {
     {
+        stats::RecordingClock clock;
+        clock.update(true,false,1);
+        clock.update(true,false,6);
+        clock.update(true,true,9);
+        clock.update(true,false,1.5);
+        if(clock.current!=7.5||clock.session!=7.5)return 61;
+        clock.update(false,false,1);
+        clock.update(true,false,20);
+        clock.update(true,false,2.5);
+        if(clock.current!=2.5||clock.session!=10)return 62;
+    }
+    {
         stats::StreamAccumulator three;
         stats::OutputReading twitch;twitch.identity=101;twitch.active=true;twitch.stream=true;twitch.name="Twitch";
         auto youtube=twitch;youtube.identity=102;youtube.name="YouTube";

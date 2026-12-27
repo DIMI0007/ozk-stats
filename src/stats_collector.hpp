@@ -23,6 +23,7 @@ struct RecordReading {
     double kbps = 0,megabytesPerSecond = 0;
     quint64 fileBytes = 0,freeBytes = 0;
     qint64 elapsedSeconds = 0,secondsUntilFull = -1;
+    double sessionSeconds = 0;
     bool fileSizeAvailable = false,fileSizeEstimated = false,diskAvailable = false;
 };
 struct Snapshot {
@@ -53,7 +54,7 @@ private:
     std::condition_variable gpuWake_;
     std::thread gpuThread_;
     QElapsedTimer clock_;
-    qint64 previousMs_ = 0;
+    qint64 previousMs_ = -1;
     quint64 systemIdle_=0,systemKernel_=0,systemUser_=0;
     quint64 processKernel_=0,processUser_=0;
     bool cpuReady_=false;
@@ -61,8 +62,7 @@ private:
     quint64 recordPreviousBytes_=0;
     bool recordPreviousReady_=false;
     double recordSmoothedBytesPerSecond_=0;
-    double recordElapsedSeconds_ = 0;
-    bool recordWasActive_ = false;
+    RecordingClock recordingClock_;
     QString recordPath_;
 };
 

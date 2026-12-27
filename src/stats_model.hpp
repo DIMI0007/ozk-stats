@@ -14,6 +14,20 @@ namespace stats {
 
 constexpr int historySeconds = 15 * 60;
 
+// Count each observed interval once. A new recording resets only the current clock.
+struct RecordingClock {
+    double current = 0, session = 0;
+    bool active = false;
+    void update(bool recording, bool paused, double seconds) {
+        if (!recording) current = 0;
+        else if (active && !paused && std::isfinite(seconds) && seconds > 0) {
+            current += seconds;
+            session += seconds;
+        }
+        active = recording;
+    }
+};
+
 class SustainedProblem {
 public:
     bool update(bool problem,double seconds,double threshold){

@@ -1,6 +1,6 @@
 # OZK Stats for OBS
 
-Версия 1.1.8: высота шестерёнки выровнена с OZK Notify — 28 пикселей. Улучшения отзывчивости версии 1.1.7 сохранены.
+В версии 1.1.9 панель и сводка используют общий таймер записи с учётом пауз.
 
 
 Часть набора **OZK StreamKit** от OTMOPOZOK. Работает и отдельно от остальных плагинов.
@@ -47,7 +47,7 @@ OZK Stats работает самостоятельно и показывает 
 
 ## Как установить
 
-1. Скачайте **OZKStats-1.1.8-OBS33-Windows-x64** из [последней успешной сборки](https://github.com/DIMI0007/ozk-stats/actions/workflows/build-windows.yml), распакуйте архив и полностью закройте OBS.
+1. Скачайте **OZKStats-1.1.9-OBS33-Windows-x64** из [раздела загрузки](https://github.com/DIMI0007/ozk-stats/releases/tag/v1.1.9), распакуйте архив и полностью закройте OBS.
 2. Скопируйте папку `stream-stats` в `C:\ProgramData\obs-studio\plugins\` для обычной или Steam OBS. Для Portable OBS используйте `plugins\` внутри папки самой OBS. При обновлении сначала сохраните копию прежней папки.
 3. Проверьте путь `plugins\stream-stats\stream-stats.dll`, запустите OBS и откройте **Док-панели → OZK Stats**.
 

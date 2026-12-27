@@ -901,10 +901,10 @@ void StatsDock::updateRecordDetails(){
 }
 
 void StatsDock::updateHealth(const Snapshot& value,double seconds){
+    recordSeconds_=value.record.sessionSeconds;
     const bool timed=seconds>0&&seconds<=5;
     if(timed){
         if(value.system.cpuObs>=0){cpuSum_+=value.system.cpuObs*seconds;observedSeconds_+=seconds;}
-        if(value.record.active&&!value.record.paused)recordSeconds_+=seconds;
     }
     ++samples_;if(value.system.gpu>=0)gpuPeak_=std::max(gpuPeak_,value.system.gpu);
     const auto delta=[](quint64 current,quint64 previous){return current>=previous?current-previous:quint64(0);};

@@ -131,7 +131,7 @@ Collector::~Collector() {
 Snapshot Collector::sample() {ozkperf::Scope perf(Q_FUNC_INFO);
     Snapshot result;
     const qint64 nowMs=clock_.elapsed();
-    const double seconds=previousMs_>0?double(nowMs-previousMs_)/1000.0:0;
+    const double seconds=previousMs_>=0?double(nowMs-previousMs_)/1000.0:0;
     previousMs_=nowMs;
 
     FILETIME idle{},kernel{},user{},create{},exit{},procKernel{},procUser{};
@@ -181,15 +181,15 @@ Snapshot Collector::sample() {ozkperf::Scope perf(Q_FUNC_INFO);
 
     result.record.active=obs_frontend_recording_active();
     result.record.paused=result.record.active&&obs_frontend_recording_paused();
+    const bool starting=result.record.active&&!recordingClock_.active;
+    recordingClock_.update(result.record.active,result.record.paused,seconds);
+    result.record.sessionSeconds=recordingClock_.session;
+    result.record.elapsedSeconds=qint64(recordingClock_.current);
     if(result.record.active) {
-        if(!recordWasActive_){
-            recordElapsedSeconds_=0;recordPreviousReady_=false;
+        if(starting){
+            recordPreviousReady_=false;
             recordSmoothedBytesPerSecond_=0;
-        }else if(!result.record.paused&&seconds>0&&seconds<10){
-            recordElapsedSeconds_+=seconds;
         }
-        recordWasActive_=true;
-        result.record.elapsedSeconds=qint64(recordElapsedSeconds_);
         char* raw=obs_frontend_get_current_record_output_path();
         QString directory=raw?QString::fromUtf8(raw):QString();
         if(raw)bfree(raw);
@@ -246,7 +246,7 @@ Snapshot Collector::sample() {ozkperf::Scope perf(Q_FUNC_INFO);
         }
         recordPreviousBytes_=current;recordPreviousReady_=true;
     } else {
-        recordPath_.clear();diskSampleMs_=-60000;recordWasActive_=false;recordElapsedSeconds_=0;recordPreviousReady_=false;
+        recordPath_.clear();diskSampleMs_=-60000;recordPreviousReady_=false;
         recordPreviousBytes_=0;recordSmoothedBytesPerSecond_=0;
     }
     if(recordOutput)obs_output_release(recordOutput);
